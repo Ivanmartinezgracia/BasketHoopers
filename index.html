@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BasketHoopers - 1v1</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrapper">
+<div id="hud">
+<div id="scoreboard">
+<div class="team" id="playerTeam">
+<span class="label">TÚ</span>
+<span class="pts" id="playerScore">0</span>
+</div>
+<div class="vs">VS</div>
+<div class="team" id="botTeam">
+<span class="label">BOT</span>
+<span class="pts" id="botScore">0</span>
+</div>
+</div>
+<div id="info">
+  <span id="possession">POSESIÓN: TÚ</span>
+  <button id="recoverBtn">RECUPERAR BALÓN</button>
+  <span id="gameMsg">Mueve con A/D, salta con W, apunta y haz clic para lanzar</span>
+</div>
+</div>
+<canvas id="gameCanvas" width="900" height="550"></canvas>
+<div id="overlay" class="hidden">
+<div id="overlayContent">
+<h2 id="overlayTitle">¡VICTORIA!</h2>
+<p id="overlayMsg">Ganaste <span id="finalPts">0</span> a <span id="botFinalPts">0</span></p>
+<button id="restartBtn">JUGAR DE NUEVO</button>
+</div>
+</div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

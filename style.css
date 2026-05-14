@@ -1,0 +1,182 @@
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+background: #1a1a2e;
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+font-family: 'Segoe UI', 'Courier New', monospace;
+overflow: hidden;
+}
+
+#wrapper {
+position: relative;
+border: 3px solid #ff8800;
+border-radius: 8px;
+box-shadow: 0 0 40px rgba(255,136,0,0.3), inset 0 0 20px rgba(255,136,0,0.1);
+}
+
+#hud {
+background: linear-gradient(180deg, #1a1a2e, #2a2a3e);
+padding: 10px 20px;
+border-bottom: 2px solid #ff8800;
+}
+
+#scoreboard {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 30px;
+}
+
+.team {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.team .label {
+font-size: 14px;
+font-weight: bold;
+letter-spacing: 2px;
+}
+
+#playerTeam .label { color: #4488ff; }
+#botTeam .label { color: #ff4444; }
+
+.team .pts {
+font-size: 36px;
+font-weight: bold;
+font-family: 'Courier New', monospace;
+}
+
+#playerTeam .pts { color: #4488ff; text-shadow: 0 0 15px #4488ff; }
+#botTeam .pts { color: #ff4444; text-shadow: 0 0 15px #ff4444; }
+
+.vs {
+font-size: 20px;
+font-weight: bold;
+color: #ff8800;
+text-shadow: 0 0 10px #ff8800;
+}
+
+#info {
+display: flex;
+justify-content: space-between;
+margin-top: 6px;
+font-size: 13px;
+color: #aaa;
+}
+
+#possession {
+  color: #ffcc00;
+  font-weight: bold;
+}
+
+#recoverBtn {
+  background: transparent;
+  color: #ffcc00;
+  border: 1px solid #ffcc00;
+  border-radius: 4px;
+  padding: 4px 14px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  font-family: 'Segoe UI', monospace;
+  transition: all 0.2s;
+}
+
+#recoverBtn:hover {
+  background: #ffcc00;
+  color: #1a1a2e;
+  box-shadow: 0 0 15px rgba(255,204,0,0.4);
+}
+
+#gameCanvas {
+display: block;
+background: #c8842a;
+cursor: crosshair;
+width: 900px;
+height: 550px;
+}
+
+#overlay {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+display: flex;
+justify-content: center;
+align-items: center;
+background: rgba(0,0,0,0.75);
+z-index: 10;
+border-radius: 6px;
+}
+
+#overlay.hidden {
+display: none;
+}
+
+#overlayContent {
+background: linear-gradient(135deg, #1a1a2e, #2a2a3e);
+border: 3px solid #ff8800;
+border-radius: 12px;
+padding: 50px 70px;
+text-align: center;
+box-shadow: 0 0 60px rgba(255,136,0,0.3);
+}
+
+#overlayTitle {
+font-size: 40px;
+letter-spacing: 4px;
+margin-bottom: 16px;
+}
+
+#overlayTitle.win {
+color: #44ff44;
+text-shadow: 0 0 20px #44ff44;
+}
+
+#overlayTitle.lose {
+color: #ff4444;
+text-shadow: 0 0 20px #ff4444;
+}
+
+#overlayMsg {
+color: #ccc;
+font-size: 18px;
+margin-bottom: 30px;
+}
+
+#overlayMsg span {
+font-size: 26px;
+font-weight: bold;
+color: #ffcc00;
+}
+
+#restartBtn {
+background: transparent;
+color: #ff8800;
+border: 2px solid #ff8800;
+border-radius: 8px;
+padding: 14px 50px;
+font-size: 18px;
+font-weight: bold;
+letter-spacing: 3px;
+cursor: pointer;
+transition: all 0.2s;
+font-family: 'Segoe UI', monospace;
+}
+
+#restartBtn:hover {
+background: #ff8800;
+color: #1a1a2e;
+box-shadow: 0 0 30px rgba(255,136,0,0.5);
+}

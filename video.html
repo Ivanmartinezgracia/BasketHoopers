@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  width: 1920px; height: 1080px; overflow: hidden;
+  background: #1a1a2e;
+  font-family: 'Bebas Neue', sans-serif;
+}
+.scene {
+  position: absolute; top: 0; left: 0;
+  width: 1920px; height: 1080px; overflow: hidden;
+}
+#scene1 { z-index: 1; background: #1a1a2e; }
+#scene2 { z-index: 2; background: #1a1a2e; opacity: 0; }
+#scene3 { z-index: 3; background: #1a1a2e; opacity: 0; }
+
+/* ── Scene 1: Title ── */
+.s1-glow {
+  position: absolute; top: 50%; left: 50%;
+  width: 800px; height: 800px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255,136,0,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.s1-ghost {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 280px; font-weight: 900;
+  color: rgba(255,136,0,0.04);
+  white-space: nowrap; pointer-events: none;
+  letter-spacing: 12px;
+}
+.s1-title {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 130px; font-weight: 900;
+  color: #ff8800;
+  text-align: center; letter-spacing: 6px;
+  text-shadow: 0 0 60px rgba(255,136,0,0.6), 0 0 120px rgba(255,136,0,0.3);
+  white-space: nowrap;
+}
+.s1-subtitle {
+  position: absolute; top: 58%; left: 50%;
+  transform: translate(-50%, 0);
+  font-family: 'Courier New', monospace;
+  font-size: 36px; font-weight: 700;
+  color: #4488ff;
+  text-align: center; letter-spacing: 8px;
+  text-shadow: 0 0 30px rgba(68,136,255,0.4);
+}
+.s1-rule {
+  position: absolute; top: 54%; left: 50%;
+  width: 300px; height: 3px;
+  background: linear-gradient(90deg, transparent, #ff8800, transparent);
+  transform: translate(-50%, 0);
+}
+
+/* ── Scene 2: Gameplay ── */
+.s2-bg-glow {
+  position: absolute; top: 50%; left: 50%;
+  width: 1200px; height: 1200px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255,136,0,0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+.s2-header {
+  position: absolute; top: 60px; left: 50%;
+  transform: translate(-50%, 0);
+  font-size: 52px; font-weight: 900;
+  color: #ff8800; letter-spacing: 8px;
+  text-shadow: 0 0 30px rgba(255,136,0,0.3);
+}
+.s2-divider {
+  position: absolute; top: 140px; left: 50%;
+  width: 2px; height: 800px;
+  background: linear-gradient(180deg, transparent, rgba(255,136,0,0.2), transparent);
+  transform: translate(-50%, 0);
+  transform-origin: top center;
+}
+
+/* Cards */
+.s2-cards {
+  position: absolute; top: 140px; left: 50%;
+  transform: translate(-50%, 0);
+  display: flex; gap: 24px;
+}
+.s2-card {
+  width: 200px; height: 200px;
+  background: rgba(255,255,255,0.03);
+  border: 2px solid rgba(68,136,255,0.25);
+  border-radius: 12px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 12px;
+}
+.s2-card-key {
+  font-size: 36px; font-weight: 900;
+  color: #4488ff;
+  text-shadow: 0 0 20px rgba(68,136,255,0.4);
+}
+.s2-card-label {
+  font-family: 'Courier New', monospace;
+  font-size: 16px; font-weight: 700;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Rules panel */
+.s2-rules {
+  position: absolute; top: 420px; left: 50%;
+  transform: translate(20px, 0);
+  display: flex; gap: 60px;
+}
+.s2-rules-col {
+  display: flex; flex-direction: column; gap: 16px;
+}
+.s2-rules-title {
+  font-size: 28px; font-weight: 900;
+  color: #ff8800; letter-spacing: 4px;
+  margin-bottom: 8px;
+}
+.s2-rule-item {
+  display: flex; align-items: center; gap: 14px;
+}
+.s2-rule-bullet {
+  width: 8px; height: 8px;
+  background: #4488ff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(68,136,255,0.5);
+}
+.s2-rule-text {
+  font-family: 'Courier New', monospace;
+  font-size: 20px; font-weight: 400;
+  color: rgba(255,255,255,0.8);
+  letter-spacing: 1px;
+}
+.s2-rule-accent {
+  color: #ff8800;
+  font-weight: 700;
+}
+
+/* Basket labels */
+.s2-baskets {
+  position: absolute; top: 380px; left: 50%;
+  transform: translate(-50%, 0);
+  display: flex; gap: 300px;
+}
+.s2-basket-item {
+  text-align: center;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.s2-basket-arrow {
+  font-size: 40px; font-weight: 900;
+}
+.s2-basket-label {
+  font-family: 'Courier New', monospace;
+  font-size: 18px; font-weight: 700;
+  letter-spacing: 2px;
+}
+.arrow-right { color: #4488ff; }
+.arrow-left { color: #ff4444; }
+.label-player { color: #4488ff; }
+.label-bot { color: #ff4444; }
+
+/* ── Scene 3: Credits ── */
+.s3-glow {
+  position: absolute; top: 50%; left: 50%;
+  width: 500px; height: 500px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255,136,0,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.s3-ball {
+  position: absolute; top: 38%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px; height: 60px;
+  background: radial-gradient(circle at 35% 35%, #ffaa33, #cc6600);
+  border-radius: 50%;
+  box-shadow: 0 0 40px rgba(255,136,0,0.5), inset 0 -4px 8px rgba(0,0,0,0.3);
+}
+.s3-ball-line1, .s3-ball-line2 {
+  position: absolute; top: 50%; left: 50%;
+  width: 100%; height: 2px;
+  background: rgba(0,0,0,0.2);
+  transform: translate(-50%, -50%);
+}
+.s3-ball-line2 { transform: translate(-50%, -50%) rotate(90deg); }
+.s3-title {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 64px; font-weight: 900;
+  color: #ff8800; letter-spacing: 6px;
+  text-align: center;
+  text-shadow: 0 0 40px rgba(255,136,0,0.4);
+}
+.s3-tech {
+  position: absolute; top: 60%; left: 50%;
+  transform: translate(-50%, 0);
+  font-family: 'Courier New', monospace;
+  font-size: 22px; font-weight: 400;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 4px;
+}
+</style>
+</head>
+<body>
+
+<div id="root" data-composition-id="main" data-width="1920" data-height="1080" data-start="0" data-duration="10">
+
+  <!-- ═══ Scene 1: Title (0–3s) ═══ -->
+  <div id="scene1" class="scene">
+    <div class="s1-glow" id="s1-glow"></div>
+    <div class="s1-ghost" id="s1-ghost">BASKET HOOPERS</div>
+    <div class="s1-title" id="s1-title">BASKET HOOPERS</div>
+    <div class="s1-rule" id="s1-rule"></div>
+    <div class="s1-subtitle" id="s1-subtitle">1 VS 1 · BALONCESTO 2D</div>
+  </div>
+
+  <!-- ═══ Scene 2: Gameplay (3.45–8s) ═══ -->
+  <div id="scene2" class="scene">
+    <div class="s2-bg-glow" id="s2-bg-glow"></div>
+    <div class="s2-header" id="s2-header">CÓMO JUGAR</div>
+    <div class="s2-divider" id="s2-divider"></div>
+
+    <div class="s2-cards" id="s2-cards">
+      <div class="s2-card" id="card-1">
+        <div class="s2-card-key">A / ←</div>
+        <div class="s2-card-label">Moverse</div>
+      </div>
+      <div class="s2-card" id="card-2">
+        <div class="s2-card-key">W</div>
+        <div class="s2-card-label">Saltar</div>
+      </div>
+      <div class="s2-card" id="card-3">
+        <div class="s2-card-key">Mouse</div>
+        <div class="s2-card-label">Apuntar</div>
+      </div>
+      <div class="s2-card" id="card-4">
+        <div class="s2-card-key">Click</div>
+        <div class="s2-card-label">Lanzar</div>
+      </div>
+    </div>
+
+    <div class="s2-baskets" id="s2-baskets">
+      <div class="s2-basket-item">
+        <div class="s2-basket-arrow arrow-left">← BOT</div>
+        <div class="s2-basket-label label-bot">CANASTA DEL BOT</div>
+      </div>
+      <div class="s2-basket-item">
+        <div class="s2-basket-arrow arrow-right">TÚ →</div>
+        <div class="s2-basket-label label-player">CANASTA DEL JUGADOR</div>
+      </div>
+    </div>
+
+    <div class="s2-rules" id="s2-rules">
+      <div class="s2-rules-col">
+        <div class="s2-rules-title">REGLAS</div>
+        <div class="s2-rule-item">
+          <div class="s2-rule-bullet"></div>
+          <div class="s2-rule-text">Primero en <span class="s2-rule-accent">5 puntos</span> gana</div>
+        </div>
+        <div class="s2-rule-item">
+          <div class="s2-rule-bullet"></div>
+          <div class="s2-rule-text">La IA te <span class="s2-rule-accent">roba</span> si te acercas</div>
+        </div>
+        <div class="s2-rule-item">
+          <div class="s2-rule-bullet"></div>
+          <div class="s2-rule-text">El aro tiene <span class="s2-rule-accent">físicas</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ Scene 3: Credits (8.5–10s) ═══ -->
+  <div id="scene3" class="scene">
+    <div class="s3-glow" id="s3-glow"></div>
+    <div class="s3-ball" id="s3-ball">
+      <div class="s3-ball-line1"></div>
+      <div class="s3-ball-line2"></div>
+    </div>
+    <div class="s3-title" id="s3-title">GRACIAS POR JUGAR</div>
+    <div class="s3-tech" id="s3-tech">HTML &middot; CSS &middot; JavaScript</div>
+  </div>
+
+</div>
+
+<script>
+window.__timelines = window.__timelines || {};
+var tl = gsap.timeline({ paused: true });
+
+/* ── Scene 1: Title (0–3s) ── */
+
+// Ambient: ghost text slow rotation
+tl.to("#s1-ghost", { rotation: 360, duration: 3, ease: "none" }, 0);
+// Ambient: glow pulse
+tl.to("#s1-glow", { scale: 1.15, duration: 1.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0);
+
+// Title: zoom in from far with blur
+tl.fromTo("#s1-title",
+  { scale: 6, opacity: 0 },
+  { scale: 1, opacity: 1, duration: 0.9, ease: "power4.out" },
+  0.2
+);
+// Underline rule: sweep out from center
+tl.fromTo("#s1-rule",
+  { scaleX: 0 },
+  { scaleX: 1, duration: 0.6, ease: "power3.out" },
+  0.7
+);
+// Subtitle: float up
+tl.fromTo("#s1-subtitle",
+  { y: 50, opacity: 0 },
+  { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" },
+  0.9
+);
+
+/* ── Transition 1: Zoom through (3.0s) ── */
+tl.to("#scene1", {
+  scale: 1.15, opacity: 0, filter: "blur(8px)",
+  duration: 0.3, ease: "power3.in"
+}, 3.0);
+tl.fromTo("#scene2", {
+  scale: 0.85, opacity: 0, filter: "blur(8px)"
+}, {
+  scale: 1, opacity: 1, filter: "blur(0px)",
+  duration: 0.5, ease: "expo.out"
+}, 3.0);
+
+/* ── Scene 2: Gameplay (3.5–8s) ── */
+
+// Ambient: glow pulse
+tl.to("#s2-bg-glow", { scale: 1.08, duration: 2.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 3.5);
+
+// Header: drop down
+tl.fromTo("#s2-header",
+  { y: -40, opacity: 0 },
+  { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" },
+  3.5
+);
+// Divider: grow down
+tl.fromTo("#s2-divider",
+  { scaleY: 0 },
+  { scaleY: 1, duration: 0.4, ease: "power2.out" },
+  3.5
+);
+// Cards: cascade in from left with stagger
+tl.fromTo("#card-1",
+  { x: -60, opacity: 0 },
+  { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" },
+  3.6
+);
+tl.fromTo("#card-2",
+  { x: -60, opacity: 0 },
+  { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" },
+  3.7
+);
+tl.fromTo("#card-3",
+  { x: -60, opacity: 0 },
+  { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" },
+  3.8
+);
+tl.fromTo("#card-4",
+  { x: -60, opacity: 0 },
+  { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" },
+  3.9
+);
+// Basket labels: slide in from sides
+tl.fromTo("#s2-baskets",
+  { opacity: 0 },
+  { opacity: 1, duration: 0.4, ease: "power2.out" },
+  4.1
+);
+// Rules: fade in
+tl.fromTo("#s2-rules",
+  { y: 20, opacity: 0 },
+  { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" },
+  4.2
+);
+
+/* ── Transition 2: Crossfade (8.0s) ── */
+tl.to("#scene2", {
+  opacity: 0, duration: 0.5, ease: "power2.inOut"
+}, 8.0);
+tl.fromTo("#scene3", {
+  opacity: 0
+}, {
+  opacity: 1, duration: 0.5, ease: "power2.inOut"
+}, 8.0);
+
+/* ── Scene 3: Credits (8.5–10s) ── */
+
+// Ambient: glow pulse
+tl.to("#s3-glow", { scale: 1.1, duration: 1.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 8.5);
+// Ball float
+tl.to("#s3-ball", { y: -8, duration: 0.8, yoyo: true, repeat: 1, ease: "sine.inOut" }, 8.5);
+
+// Title: fade in
+tl.fromTo("#s3-title",
+  { y: 30, opacity: 0 },
+  { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" },
+  8.6
+);
+// Tech stack: fade in
+tl.fromTo("#s3-tech",
+  { opacity: 0 },
+  { opacity: 1, duration: 0.4, ease: "power1.out" },
+  8.9
+);
+
+// Final fade to black
+tl.to("#scene3", { opacity: 0, duration: 0.4, ease: "power2.in" }, 9.6);
+
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
